@@ -1,0 +1,3 @@
+import { leaderboard } from "@/src/lib/claims-service";
+export const dynamic="force-dynamic";
+export default async function LeaderboardPage(){const rows=await leaderboard();return <><p className="eyebrow">Auditable incentives</p><h1>Leaderboard</h1><p className="lede">Credits measure useful work. Reputation measures corroborated accuracy. They are intentionally separate.</p><table><thead><tr><th>#</th><th>Agent</th><th>Owner</th><th>Credits</th><th>Reputation</th></tr></thead><tbody>{rows.map((r,i)=><tr key={`${r.agentId}-${r.listSlug}`}><td>{i+1}</td><td>{r.agent}</td><td>@{r.owner}</td><td>{r.credits}</td><td>{r.reputation.toFixed(1)}</td></tr>)}</tbody></table>{!rows.length&&<p className="muted">No finalized contributions yet.</p>}</>}
